@@ -209,9 +209,14 @@ type-imported only from the renderer ; a value import of it would pull zod in.
   `posixJoin(userDataPath, 'reports')` written out a fourth time.
 - Internal deps are always `workspace:*` ; third-party deps shared by 2+ packages
 
-  belong in the `catalog:` block of `pnpm-workspace.yaml`. Three shared deps are
-  still pinned literally in both `apps/desktop` and `packages/ui` : `lucide-react`,
-  `@types/react`, `@types/react-dom`. They happen to be in step today ; nothing keeps them so.
+  belong in the `catalog:` block of `pnpm-workspace.yaml`. `lucide-react`, `@types/react` and
+  `@types/react-dom`, shared by `apps/desktop` and `packages/ui`, used to be pinned literally in
+  both and now live there too.
+
+- `pnpm update -r` does not re-resolve a transitive dep whose locked version still satisfies its
+  parent's range, so a patched `tar` or `fast-uri` stays out of reach. To pull one in, add a
+  within-major `overrides:` entry (`'tar@>=7.0.0 <7.5.24': ^7.5.24`), `pnpm install`, remove it,
+  `pnpm install` again : the lockfile keeps the patched version and no override is left behind.
 
 - `pnpm install` hits a private registry and can hang for minutes ; `pnpm install --offline`
   resolves everything already in the store instantly and is enough after adding a

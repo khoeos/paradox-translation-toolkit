@@ -21,7 +21,7 @@
     "i18next": "catalog:"
   },
   "devDependencies": {
-    "i18next-cli": "^1.91.0",
+    "i18next-cli": "^1.98.0",
     "rimraf": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

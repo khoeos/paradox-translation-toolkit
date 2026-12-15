@@ -16,14 +16,17 @@ allowBuilds:
   msw: true
 
 catalog:
-  '@vitest/coverage-v8': ^5.1.1
+  '@types/react': ^19.3.3
+  '@types/react-dom': ^19.3.0
+  '@vitest/coverage-v8': ^5.1.2
   esbuild: ^0.28.2
-  i18next: ^27.1.5
+  i18next: ^27.2.12
+  lucide-react: ^1.91.0
   react: ^19.3.1
   react-dom: ^19.3.1
-  rimraf: ^6.1.4
+  rimraf: ^6.1.5
   typescript: ^7.0.2
-  vitest: ^5.1.1
+  vitest: ^5.1.2
   zod: ^4.6.7
 
 blockExoticSubdeps: true
